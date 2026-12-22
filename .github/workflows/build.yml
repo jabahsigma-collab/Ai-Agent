@@ -28,7 +28,9 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - uses: android-actions/setup-android@v3
+      # Android SDK уже есть на ubuntu-latest; setup-android@v3 падает на устаревшем пакете 'tools'
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
 
       # 2. Затем билд 32 и 64 бит
